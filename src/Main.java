@@ -2,21 +2,17 @@ public class Main {
 
     public static void main(String[] args) {
 
-        ServiceOrder order = new ServiceOrder("Alpha Company", 10, 120.0);
+        Order order = new Order("ORD-100", "Anna Kowalska");
 
-        PriceCalculator calculator = new PriceCalculator();
+        order.addItem(new Order.OrderItem("Keyboard", 249.99, 1));
+        order.addItem(new Order.OrderItem("Mouse", 99.99, 2));
 
-        PriceStrategy standard =
-                o -> o.hours() * o.hourRate();
+        OrderSummary summary = new OrderSummary(
+                order.getOrderNumber(),
+                order.getCustomerName(),
+                order.total()
+        );
 
-        PriceStrategy discount =
-                o -> o.hours() * o.hourRate() * 0.90;
-
-        PriceStrategy weekend =
-                o -> o.hours() * o.hourRate() * 1.25;
-
-        System.out.println(calculator.calculate(order, standard));
-        System.out.println(calculator.calculate(order, discount));
-        System.out.println(calculator.calculate(order, weekend));
+        System.out.println(summary);
     }
 }
