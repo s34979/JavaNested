@@ -2,20 +2,21 @@ public class Main {
 
     public static void main(String[] args) {
 
-        UserValidator validator = new UserValidator();
+        ServiceOrder order = new ServiceOrder("Alpha Company", 10, 120.0);
 
-        validator.addRule(form -> form.email().contains("@"));
+        PriceCalculator calculator = new PriceCalculator();
 
-        validator.addRule(form -> form.password().length() >= 8);
+        PriceStrategy standard =
+                o -> o.hours() * o.hourRate();
 
-        validator.addRule(form -> form.age() >= 18);
+        PriceStrategy discount =
+                o -> o.hours() * o.hourRate() * 0.90;
 
-        UserForm form = new UserForm(
-                "anna@example.com",
-                "secure123",
-                20
-        );
+        PriceStrategy weekend =
+                o -> o.hours() * o.hourRate() * 1.25;
 
-        System.out.println(validator.isValid(form));
+        System.out.println(calculator.calculate(order, standard));
+        System.out.println(calculator.calculate(order, discount));
+        System.out.println(calculator.calculate(order, weekend));
     }
 }
